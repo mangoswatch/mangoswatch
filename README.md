@@ -10,15 +10,16 @@
   </p>
 </div>
 
-Mangos Watch is a FOSS tool for Android, aimed at raising awareness about privacy and data sharing on Android phones.
-It monitors the device's network traffic and shows which endpoints owned by Big Tech are contacted by the apps and services on the phone, whether those connections are legitimate and acknowledged or not.
-In addition, it classifies these "calls home" against a curated taxonomy, providing privacy-related insights about the host that is reached.
+**Mangos Watch** is a **FOSS tool for Android** aimed at raising awareness about **privacy and data sharing** on Android phones.
+It monitors the device's network traffic and reveals which endpoints owned by Big Tech are contacted by installed apps and system services, **whether those connections are legitimate and acknowledged or not**.
+In addition, it classifies these "calls home" against a curated taxonomy, providing **actionable privacy insights** about each host reached.
 
 
 
 ## Disclaimer
 
-**IMPORTANT PLEASE READ CAREFULLY:**
+> [!IMPORTANT]
+> **PLEASE READ CAREFULLY BEFORE USING THIS APPLICATION:**
 
 ### 1. No Liability & Informational Purpose ("Use at Your Own Risk")
 Mangos Watch is provided as an open-source, educational, and informational tool designed to raise awareness about network activity and privacy on Android devices. 
@@ -27,49 +28,49 @@ Mangos Watch is provided as an open-source, educational, and informational tool 
 
 ### 2. Trademarks, Big Tech & Fair Use
 - **Nominative Fair Use**: All corporate names, brands, trademarks, and logos referenced within Mangos Watch (including Meta, Google, Apple, Microsoft, Amazon, etc.) belong exclusively to their respective owners. Their mention is strictly for identification, research, transparency, and educational purposes under nominative fair use.
-- **No Affiliation**: This project is an independent, community-driven FOSS initiative. It is **not** affiliated with, endorsed by, sponsored by, or officially connected to any of the Big Tech companies or entities monitored or referenced by the app.
+- **No Affiliation**: This project is an independent, community-driven FOSS initiative. It is **not affiliated with, endorsed by, sponsored by, or officially connected to** any of the Big Tech companies or entities monitored or referenced by the app.
 - **Non-Disparagement & Freedom of Expression**: The app merely observes and classifies local network connections and publicly documented endpoints. Nothing in this software or repository constitutes commercial disparagement, defamation, or official legal/technical certification of corporate practices.
 
 
 
 ## Why the Mango?
 
-The MANGOS acronym (Meta, Anthropic, Nvidia, Google, OpenAI, SpaceX) worked well when it came time to choose a name (and it also inspired the cute puppet used as the app icon).
-That said, the app classifies endpoints owned by several other Big Tech companies, such as FAANG members, smartphone manufacturers, data brokers, etc.
+The **MANGOS** acronym (**M**eta, **A**nthropic, **N**vidia, **G**oogle, **O**penAI, **S**paceX) worked well when choosing a name (and inspired the cute puppet used as the app icon).
+That said, the app classifies endpoints owned by several other Big Tech companies, such as FAANG members, smartphone manufacturers, data brokers, and telemetry services.
 
 Here's the up-to-date list of the big boys we watch at the moment:
 
-- AMAZON
-- ANTHROPIC
-- APPLE
-- APPSFLYER
-- BYTEDANCE
-- GOOGLE
-- META
-- MICROSOFT
-- NETFLIX
-- NVIDIA
-- OPENAI
-- XIAOMI
-- X_TWITTER
+- **AMAZON**
+- **ANTHROPIC**
+- **APPLE**
+- **APPSFLYER**
+- **BYTEDANCE**
+- **GOOGLE**
+- **META**
+- **MICROSOFT**
+- **NETFLIX**
+- **NVIDIA**
+- **OPENAI**
+- **XIAOMI**
+- **X_TWITTER**
 
 
 
 ## A Word on the Data Monitored
 
-By no means is this app promoting a witch hunt against Big Tech.<br>Well... let's say not entirely.<br>Although some (most?) of their business tactics fall under the definition of monopoly and/or oligarchy, it's important to note that some of the classified streams may very well be legitimate, and the related data sharing fully acknowledged by the user.
+By no means is this app promoting a witch hunt against Big Tech.<br>Well... let's say not entirely.<br>Although some (most?) of their business tactics fall under the definition of monopoly and/or oligarchy, it's important to note that **some of the classified streams may very well be legitimate**, and the related data sharing fully acknowledged by the user.
 
 That is the case for proprietary services that, by nature, rely on sharing such data: for example, a Gmail account connecting to a Google-owned server, or a GPS position sent for the normal operation of a mapping service.
 Once users are aware that they're giving away some of their info in exchange for a service, that is completely fine (kinda).
 
-The goal of this application is to show the massive impact Big Tech has on everyday Android use, especially on branded phones, and to point out the constant data collection these companies carry out relentlessly.
+**The goal of this application is to show the massive impact Big Tech has on everyday Android use**, especially on branded phones, and to point out the constant data collection these companies carry out relentlessly.
 The problem arises when data collection relies on fine-print ToS that users merely "accept", or when apps give away part of the sovereignty of the data they collect by relying on bigger infrastructures for their operation.
 
-On this note, the app doesn't show or even read the encrypted data that is sent or received. The endpoint classification is based on the known function of company endpoints that are publicly documented.
-For a reliable classification we don't need more than that: an app calling the Firebase logging endpoint is most surely sending usage statistics, just as a game app talking to a known data broker endpoint most surely collects juicy stuff about the user.
+> [!NOTE]
+> **Privacy Guarantee**: Mangos Watch **does NOT inspect, read, or decrypt payload content** sent or received over the network. Endpoint classification is based exclusively on domain names, TLS/QUIC handshakes, DNS queries, and publicly documented corporate IP ranges.
 
 ### All-Traffic Inspection & UNCLASSIFIED
-Mangos Watch inspects and lists **all** network traffic generated by the applications on the device, not exclusively Big Tech endpoints. When a destination IP or domain does not match any known taxonomy provider in the curated asset lists, it is labeled as **UNCLASSIFIED**, allowing users to inspect every connection leaving their device.
+Mangos Watch inspects and lists **all** network traffic generated by applications on the device, not exclusively Big Tech endpoints. When a destination IP or domain does not match any known taxonomy provider in the curated asset lists, it is labeled as **UNCLASSIFIED**, allowing users to inspect every connection leaving their device.
 
 
 
@@ -104,8 +105,8 @@ To build and run Mangos Watch from source:
    git clone https://github.com/mangoswatch/mangoswatch.git
    ```
 2. Open the project in Android Studio.
-3. Ensure you have JDK 17+ configured (Gradle daemon JVM requires toolchain 25 via Foojay plugin).
-4. Build and run the `:app` module on a physical device or emulator (API 29+).
+3. Ensure you have **JDK 17+** configured (Gradle daemon JVM requires toolchain 25 via Foojay plugin).
+4. Build and run the `:app` module on a physical device or emulator (**API 29+**).
 
 
 
@@ -124,7 +125,7 @@ I nonetheless feel that its concentration in the hands of a few players is a per
 To ensure full transparency regarding security, privacy, and architecture, the following design decisions and limitations should be noted:
 
 ### 1. Native Tunnel Library (`hev-socks5-tunnel.aar`)
-- **Source**: [hev-socks5-tunnel](https://github.com/heiher/hev-socks5-tunnel).
+- **Source**: [hev-socks5-tunnel](https://github.com/heiher/hev-socks5-tunnel)
 - **Binary Provenance & SHA256**:
    - File: `app/libs/hev-socks5-tunnel.aar`
    - SHA256: `ab6c581e6157680cfe5687ee7bbdcf95405c006c2db3701879ec44b9e5f83836`
@@ -138,20 +139,20 @@ To ensure full transparency regarding security, privacy, and architecture, the f
 
 ### 4. Required Permissions
 - `QUERY_ALL_PACKAGES`: Required to query installed application packages on the device, enabling attribution of network connections and streams to specific apps.
-- Foreground Service (`FOREGROUND_SERVICE`): Required to maintain the local VPN interception service persistently while monitoring traffic.
+- `FOREGROUND_SERVICE`: Required to maintain the local VPN interception service persistently while monitoring traffic.
 
 ### 5. IP Range Methodology
-- Big Tech IP ranges are aggregated via automated scripts (`scripts/bigtech_ranges.py`) combining ASN announcements and dynamic service endpoint lists, incorporating per-organization failure isolation and a 30% drop threshold safety check to prevent incomplete data deployment.
+- Big Tech IP ranges are aggregated via automated scripts (`scripts/bigtech_ranges.py`) combining ASN announcements and dynamic service endpoint lists, incorporating per-organization failure isolation and a **30% drop threshold safety check** to prevent incomplete data deployment.
 
 ### 6. In-Memory Stream Eviction & Memory Management
 - **Eviction Strategy**: To prevent active stream tracking (`_streams`) from growing unboundedly during long VPN inspection sessions, Mangos Watch implements a capacity-triggered memory eviction mechanism. When active streams reach the maximum capacity limit (2000 streams), inactive streams older than the inactivity timeout (5 minutes) are purged. If capacity remains exceeded, the oldest streams by last-seen timestamp are trimmed down to 90% capacity.
-- Stream data is kept in memory only and is discarded when the VPN stops; persistence of historical sessions is not implemented.
+- **Privacy & Memory Guarantee**: Stream data is **kept in memory only and is discarded when the VPN stops**; persistence of historical sessions is not implemented.
 
 ### 7. Known Technical Limitations
 - **Encrypted Client Hello (ECH)**: ECH / ESNI can encrypt the SNI field in TLS handshakes, rendering domain name inspection opaque for protected connections.
 - **QUIC Version 2**: QUIC v2 protocol framing is not currently parsed by the heuristic analyzer.
 - **IPv6 Extension Headers**: Complex IPv6 extension headers may bypass deep packet inspection.
-- **Single Active VPN Constraint**: Android OS permits only one active VpnService at a time.
+- **Single Active VPN Constraint**: Android OS permits only one active `VpnService` at a time.
 
 
 
@@ -168,6 +169,7 @@ All contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for refere
 While we encourage the old way of writing your fucking code by hand, we understand that a certain level of assistance is tolerable.
 Please keep your PR small and specific: a flood of AI slop that changes 3/4 of the app won't even be considered.
 
+> [!TIP]
 > **Note on Assets**: If you notice any inaccuracies, missing endpoints, or misclassifications, corrections and pull requests are warmly welcomed!
 
 
@@ -181,6 +183,6 @@ Please keep your PR small and specific: a flood of AI slop that changes 3/4 of t
 
 ## License
 
-Mangos Watch is free software, released under the [GNU General Public License v3.0](LICENSE).
+Mangos Watch is free software, released under the **[GNU General Public License v3.0](LICENSE)**.
 
 You are free to use, study, modify and share it, as long as derivative works stay free too.
