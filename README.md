@@ -1,11 +1,14 @@
-# Mangos Watch
+<div align="center">
+  <img src="app/src/main/ic_launcher-playstore.png" width="128" alt="Mangos Watch Icon">
+  <h1>Mangos Watch</h1>
 
-<p>
-  <img src="https://img.shields.io/badge/Platform-Android-green" alt="Platform Android">
-  <img src="https://img.shields.io/badge/UI-Jetpack_Compose-blueviolet" alt="Jetpack Compose">
-  <img src="https://img.shields.io/badge/Kotlin-2.x-purple" alt="Kotlin">
-  <img src="https://img.shields.io/badge/License-GPLv3-blue" alt="License GPLv3">
-</p>
+  <p>
+    <img src="https://img.shields.io/badge/Platform-Android-green" alt="Platform Android">
+    <img src="https://img.shields.io/badge/UI-Jetpack_Compose-blueviolet" alt="Jetpack Compose">
+    <img src="https://img.shields.io/badge/Kotlin-2.x-purple" alt="Kotlin">
+    <img src="https://img.shields.io/badge/License-GPLv3-blue" alt="License GPLv3">
+  </p>
+</div>
 
 Mangos Watch is a FOSS tool for Android, aimed at raising awareness about privacy and data sharing on Android phones.
 It monitors the device's network traffic and shows which endpoints owned by Big Tech are contacted by the apps and services on the phone, whether those connections are legitimate and acknowledged or not.
