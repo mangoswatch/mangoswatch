@@ -1,0 +1,85 @@
+name: Build & Release APK
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+          cache: 'gradle'
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      - name: Extract Version Name from build.gradle.kts
+        id: get_version
+        run: |
+          VERSION_NAME=$(sed -n 's/.*versionName = "\([^"]*\)".*/\1/p' app/build.gradle.kts | tr -d '[:space:]')
+          if [ -z "$VERSION_NAME" ]; then
+            VERSION_NAME="${GITHUB_REF_NAME#v}"
+          fi
+          echo "VERSION_NAME=$VERSION_NAME" >> $GITHUB_OUTPUT
+          echo "Extracted App Version: $VERSION_NAME"
+
+      - name: Decode Keystore
+        if: ${{ secrets.KEYSTORE_BASE64 != '' }}
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+        run: |
+          echo "$KEYSTORE_BASE64" | base64 -d > app/release.keystore
+
+      - name: Build Release APK
+        env:
+          KEYSTORE_FILE: ${{ github.workspace }}/app/release.keystore
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEYSTORE_ALIAS: ${{ secrets.KEYSTORE_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: ./gradlew assembleRelease --stacktrace
+
+      - name: Prepare Release Assets
+        run: |
+          VERSION="${{ steps.get_version.outputs.VERSION_NAME }}"
+          APK_ORIG="app/build/outputs/apk/release/app-release.apk"
+          if [ ! -f "$APK_ORIG" ]; then
+            APK_ORIG="app/build/outputs/apk/release/app-release-unsigned.apk"
+          fi
+
+          NEW_APK_NAME="MangosWatch-v${VERSION}.apk"
+          cp "$APK_ORIG" "$NEW_APK_NAME"
+          sha256sum "$NEW_APK_NAME" > "${NEW_APK_NAME}.sha256"
+          echo "Created asset: $NEW_APK_NAME"
+
+      - name: Upload Build Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: MangosWatch-v${{ steps.get_version.outputs.VERSION_NAME }}-APK
+          path: |
+            MangosWatch-*.apk
+            MangosWatch-*.apk.sha256
+
+      - name: Publish to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: "v${{ steps.get_version.outputs.VERSION_NAME }}"
+          name: "Mangos Watch v${{ steps.get_version.outputs.VERSION_NAME }}"
+          files: |
+            MangosWatch-*.apk
+            MangosWatch-*.apk.sha256
+          generate_release_notes: true
+          draft: false
+          prerelease: false
