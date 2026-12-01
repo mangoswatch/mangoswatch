@@ -15,7 +15,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import org.mangoswatch.R
@@ -88,7 +88,7 @@ fun AppOverviewHeader(app: AppTrafficUi) {
             Text("↑ ${formatBytes(app.bytesUp)}")
             Text("↓ ${formatBytes(app.bytesDown)}")
             Text(
-                text = stringResource(R.string.app_stream_count, app.streamCount),
+                text = pluralStringResource(R.plurals.app_stream_count, app.streamCount, app.streamCount),
                 style = MaterialTheme.typography.bodySmall,
             )
         }

@@ -15,7 +15,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import org.mangoswatch.R
@@ -100,7 +100,7 @@ fun AppDetailHeader(
                     modifier = Modifier.weight(1f)
                 )
                 Text(
-                    text = stringResource(R.string.detail_streams_and_hosts, appTraffic.streamCount, appTraffic.hosts.size),
+                    text = "${pluralStringResource(R.plurals.app_stream_count, appTraffic.streamCount, appTraffic.streamCount)} / ${pluralStringResource(R.plurals.detail_host_count, appTraffic.hosts.size, appTraffic.hosts.size)}",
                     style = MaterialTheme.typography.bodyMedium
                 )
 

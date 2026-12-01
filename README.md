@@ -158,7 +158,10 @@ To ensure full transparency regarding security, privacy, and architecture, the f
 
 ## Screenshots
 
-*(UI screenshots will be added in future releases)*
+<div align="center">
+  <img src="docs/Screenshot_1.png" width="350" alt="Mangos Watch Main Screen">
+  <img src="docs/Screenshot_2.png" width="350" alt="Mangos Watch Detail Screen">
+</div>
 
 
 

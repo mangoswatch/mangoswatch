@@ -21,6 +21,7 @@ import org.koin.android.ext.android.inject
 import org.mangoswatch.data.analyzer.TrafficAnalyzer
 import org.mangoswatch.data.proxy.SocksProxyRelay
 import org.mangoswatch.domain.model.DnsMode
+import org.mangoswatch.domain.repository.StreamsRepository
 import org.mangoswatch.domain.repository.UserSettingsRepository
 import org.mangoswatch.domain.model.VpnStateEnum
 import org.mangoswatch.domain.model.Vpn
@@ -43,6 +44,7 @@ class VpnTrafficManager : VpnService() {
     private val connectivityManager by inject<ConnectivityManager>()
     private val userSettingsRepository by inject<UserSettingsRepository>()
     private val trafficAnalyzer by inject<TrafficAnalyzer>()
+    private val streamsRepository by inject<StreamsRepository>()
     private var socksProxyRelay = SocksProxyRelay()
     private var socksUsername: String = ""
     private var socksPassword: String = ""
@@ -75,6 +77,7 @@ class VpnTrafficManager : VpnService() {
     @RequiresPermission(Manifest.permission.ACCESS_NETWORK_STATE)
     fun startVpn() {
         if (vpn.state.value == VpnStateEnum.RUNNING) return
+        streamsRepository.clear()
         vpn.updateState(VpnStateEnum.LOADING)
         Log.d(TAG, "startVpn - Starting VPN...")
 

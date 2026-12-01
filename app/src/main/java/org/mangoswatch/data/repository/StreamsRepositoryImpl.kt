@@ -33,6 +33,10 @@ class StreamsRepositoryImpl(
         performEviction()
     }
 
+    override fun clear() {
+        _streams.clear()
+    }
+
     fun performEviction(now: Long = clock()) {
         if (_streams.size < maxStreams) return
         if (!evicting.compareAndSet(false, true)) return
