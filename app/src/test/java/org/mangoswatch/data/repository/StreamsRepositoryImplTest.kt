@@ -149,4 +149,53 @@ class StreamsRepositoryImplTest {
         val snapshot = repo.getStreams().first()
         assertEquals(9, snapshot.size)
     }
+
+    @Test
+    fun testClear() = runTest {
+        val repo = StreamsRepositoryImpl()
+        val key = StreamModel.key(6, 12345, "1.1.1.1", 443)
+        val stream = StreamModel(
+            protocol = 6,
+            srcIpStr = "192.168.1.10",
+            srcPort = 12345,
+            dstIpStr = "1.1.1.1",
+            dstPort = 443,
+            ipOwner = IpOwner.OTHER,
+            firstSeen = System.currentTimeMillis()
+        )
+
+        repo.updateStream(key) { stream }
+        assertEquals(1, repo.getStreams().first().size)
+
+        repo.clear()
+
+        val listAfterClear = repo.getStreams().first()
+        assertTrue(listAfterClear.isEmpty())
+    }
+
+    @Test
+    fun testUpdateStreamOnClearedKeyLeavesAbsent() = runTest {
+        val repo = StreamsRepositoryImpl()
+        val key = StreamModel.key(6, 12345, "1.1.1.1", 443)
+        val stream = StreamModel(
+            protocol = 6,
+            srcIpStr = "192.168.1.10",
+            srcPort = 12345,
+            dstIpStr = "1.1.1.1",
+            dstPort = 443,
+            ipOwner = IpOwner.OTHER,
+            firstSeen = System.currentTimeMillis()
+        )
+
+        repo.updateStream(key) { stream }
+        assertEquals(1, repo.getStreams().first().size)
+
+        repo.clear()
+
+        // Simulating in-flight callback on a cleared key
+        repo.updateStream(key) { it }
+
+        val listAfterUpdate = repo.getStreams().first()
+        assertTrue(listAfterUpdate.isEmpty())
+    }
 }

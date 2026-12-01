@@ -22,13 +22,16 @@
 
     <!-- Bottom Bar Buttons -->
     <string name="btn_inspect">INSPECT</string>
-    <string name="btn_kill_tunnel">KILL TUNNEL</string>
+    <string name="btn_kill_tunnel">STOP INSPECTION</string>
 
     <!-- Top Bar & Summary -->
     <string name="cd_back">Back</string>
     <string name="cd_settings">Settings</string>
     <string name="summary_intercepted_bytes">Big Tech intercepted bytes</string>
-    <string name="summary_bytes_from_apps">%1$s from %2$d app</string>
+    <plurals name="summary_bytes_from_apps">
+        <item quantity="one">%1$s from %2$d app</item>
+        <item quantity="other">%1$s from %2$d apps</item>
+    </plurals>
     <string name="summary_traffic_detail_title">Traffic detail</string>
     <string name="cd_open_traffic_detail">Open Total traffic detail</string>
 
@@ -37,15 +40,24 @@
     <string name="placeholder_waiting_subtitle">Inspect network activity as apps generate traffic</string>
     <string name="placeholder_idle_title">Inspection Idle</string>
     <string name="placeholder_idle_subtitle">Start the traffic inspection with the button below</string>
-    <string name="loading_establishing_tunnel">Establishing Secure Tunnel…</string>
+    <string name="loading_establishing_tunnel">Starting local traffic inspection…</string>
     <string name="loading_configuring_proxy">Configuring local proxy &amp; packet interceptor</string>
     <string name="asset_sync_loading_title">Preparing Taxonomy Data</string>
     <string name="asset_sync_loading_subtitle">Downloading IP ranges and endpoint classifications</string>
 
     <!-- Overview & Details -->
-    <string name="app_stream_count">%1$d stream</string>
-    <string name="host_stream_count">%1$d streams</string>
-    <string name="detail_streams_and_hosts">%1$d streams / %2$d host</string>
+    <plurals name="app_stream_count">
+        <item quantity="one">%1$d stream</item>
+        <item quantity="other">%1$d streams</item>
+    </plurals>
+    <plurals name="host_stream_count">
+        <item quantity="one">%1$d stream</item>
+        <item quantity="other">%1$d streams</item>
+    </plurals>
+    <plurals name="detail_host_count">
+        <item quantity="one">%1$d host</item>
+        <item quantity="other">%1$d hosts</item>
+    </plurals>
     <string name="label_unclassified">UNCLASSIFIED</string>
     <string name="label_not_identified">Not identified</string>
     <string name="label_uid_format">uid %d</string>

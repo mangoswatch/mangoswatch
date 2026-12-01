@@ -20,6 +20,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -64,7 +65,7 @@ fun AppTopBarSummaryHeader(
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 Text(
-                    text = stringResource(R.string.summary_bytes_from_apps, formatBytes(totalUp + totalDown), appCount),
+                    text = pluralStringResource(R.plurals.summary_bytes_from_apps, appCount, formatBytes(totalUp + totalDown), appCount),
                     style = MaterialTheme.typography.titleLarge
                 )
                 Text(
