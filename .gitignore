@@ -38,3 +38,5 @@ Thumbs.db
 .externalNativeBuild/
 .cxx/
 captures/
+/keystore_base64.txt
+/release.keystore
