@@ -15,7 +15,7 @@
   </p>
 </div>
 
-**Mangos Watch** is a **FOSS tool for Android** aimed at raising awareness about **privacy and data sharing** on Android phones.
+**Mangos Watch** is a **FLOSS tool for Android** aimed at raising awareness about **privacy and data sharing** on Android phones.
 It monitors the device's network traffic and reveals which endpoints owned by Big Tech are contacted by installed apps and system services, **whether those connections are legitimate and acknowledged or not**.
 In addition, it classifies these "calls home" against a curated taxonomy, providing **actionable privacy insights** about each host reached.
 
