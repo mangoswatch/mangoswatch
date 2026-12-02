@@ -3,10 +3,15 @@
   <h1>Mangos Watch</h1>
 
   <p>
+    <img src="https://img.shields.io/github/v/release/mangoswatch/mangoswatch" alt="Latest Release">
     <img src="https://img.shields.io/badge/Platform-Android-green" alt="Platform Android">
     <img src="https://img.shields.io/badge/UI-Jetpack_Compose-blueviolet" alt="Jetpack Compose">
     <img src="https://img.shields.io/badge/Kotlin-2.x-purple" alt="Kotlin">
     <img src="https://img.shields.io/badge/License-GPLv3-blue" alt="License GPLv3">
+  </p>
+
+  <p>
+    🌐 <strong>Website:</strong> <a href="https://mangoswatch.github.io/mangoswatch/">https://mangoswatch.github.io/mangoswatch/</a>
   </p>
 </div>
 
