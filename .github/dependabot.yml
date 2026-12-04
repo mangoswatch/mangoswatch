@@ -9,9 +9,6 @@ updates:
       time: "03:30"
       timezone: Europe/Rome
     open-pull-requests-limit: 10
-    labels:
-      - dependencies
-      - gradle
     groups:
       gradle-minor-patch:
         applies-to: version-updates
@@ -27,9 +24,6 @@ updates:
       time: "04:00"
       timezone: Europe/Rome
     open-pull-requests-limit: 10
-    labels:
-      - dependencies
-      - github-actions
 
   - package-ecosystem: pip
     directory: /
@@ -39,9 +33,6 @@ updates:
       time: "04:30"
       timezone: Europe/Rome
     open-pull-requests-limit: 10
-    labels:
-      - dependencies
-      - python
     groups:
       python-minor-patch:
         applies-to: version-updates
