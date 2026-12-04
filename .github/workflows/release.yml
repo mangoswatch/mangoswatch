@@ -77,7 +77,7 @@ jobs:
             MangosWatch-*.apk.sha256
 
       - name: Publish to GitHub Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: "v${{ steps.get_version.outputs.VERSION_NAME }}"
           name: "Mangos Watch v${{ steps.get_version.outputs.VERSION_NAME }}"
