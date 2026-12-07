@@ -24,6 +24,10 @@ jobs:
           - language: java-kotlin
             build-mode: manual
 
+    env:
+      CODEQL_EXTRACTOR_JAVA_OPTION_ALLOW_UNSUPPORTED_KOTLIN_VERSION: "true"
+      CODEQL_EXTRACTOR_JAVA_ALLOW_UNSUPPORTED_KOTLIN_VERSION: "true"
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
